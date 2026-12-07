@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efde">
+  <title>照片里的那条街 · 老街寻影</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23973527'/%3E%3Cpath d='M7 12h5l2-3h5l2 3h4v12H7z' fill='none' stroke='%23fff4da' stroke-width='2'/%3E%3Ccircle cx='16' cy='17.5' r='3' fill='none' stroke='%23fff4da' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./art.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="turn" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="map-icon" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></symbol>
+    <symbol id="hint-icon" viewBox="0 0 24 24"><path d="M9 19h6m-5 3h4M9 16c0-3-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5-4 8z"/></symbol>
+  </svg>
+  <header class="mast"><div class="shell mast-inner">
+    <div class="brand"><span class="brand-icon"><svg><use href="#camera"/></svg></span><span>老街寻影</span></div>
+    <button class="quiet" id="reset" type="button" hidden><svg><use href="#turn"/></svg>重新开始</button>
+  </div></header>
+  <main class="shell">
+    <header class="intro">
+      <div><p class="chapter"><span>01</span> 河埠老街</p><h1>照片里的那条街<span>。</span></h1><p>书摊老板找到一张没写地点的旧照片。沿街走走，找出拍下它的地方。</p></div>
+      <div class="chapter-stamp" aria-hidden="true">河埠<br>留影</div>
+    </header>
+    <div class="game-grid">
+      <section class="viewport" aria-labelledby="place-title">
+        <div class="scene-frame" id="scene-frame">
+          <div class="scene-art" id="scene-art" role="img"></div>
+          <span class="location-overlay"><svg><use href="#pin"/></svg><span id="location-text">旧书摊</span></span>
+          <div class="reticle" id="reticle" hidden aria-hidden="true"></div>
+          <button class="photo-overlay" id="photo-overlay" type="button" aria-label="移动旧照片，方向键微调，Shift 加快" hidden></button>
+          <span class="match-chip" id="match-chip" hidden>对齐度 <strong id="match-value">0%</strong></span>
+        </div>
+        <div class="scene-caption">
+          <div><p class="caption-kicker" id="caption-kicker">调查起点</p><h2 id="place-title" tabindex="-1">旧书摊</h2><p id="place-description"></p></div>
+          <div id="scene-actions" class="scene-actions"></div>
+        </div>
+        <div class="notice" id="notice" aria-live="polite" hidden></div>
+      </section>
+      <aside class="field-notes" aria-label="照片与路线">
+        <section class="photo-box" aria-labelledby="photo-title">
+          <div class="panel-title"><h2 id="photo-title"><svg><use href="#camera"/></svg>随身旧照片</h2><span>线索 01</span></div>
+          <div class="print"><div class="reference-art" id="reference-art" role="img" aria-label="旧照片：左边是花窗，下方有三级石阶，右边能看见桥栏杆"></div><p>花窗 <span>·</span> 三级石阶 <span>·</span> 桥栏杆</p></div>
+        </section>
+        <section class="map-box" aria-labelledby="map-title">
+          <div class="panel-title"><h2 id="map-title"><svg><use href="#map-icon"/></svg>街区地图</h2><span id="visited-count">已走访 0 / 3</span></div>
+          <div class="map" id="map"><canvas id="map-art" width="600" height="320" aria-hidden="true"></canvas></div>
+          <div class="map-footer"><span>点地图上的地点前往</span><button class="quiet hint" type="button" id="hint"><svg><use href="#hint-icon"/></svg>线索提示</button></div>
+          <p class="hint-copy" id="hint-copy" aria-live="polite" hidden></p>
+        </section>
+      </aside>
+    </div>
+    <footer class="foot"><span>河埠老街 · 一次虚构的街巷漫步</span><span>老街寻影 / 试玩版</span></footer>
+  </main>
+</body>
+</html>
